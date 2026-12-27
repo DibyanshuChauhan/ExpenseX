@@ -1,11 +1,11 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React from "react";
 import { motion } from "framer-motion";
 import { FaFileCsv, FaCalendarDays, FaCalendarWeek } from "react-icons/fa6";
 
 const ReportDownload = ({ viewType, setViewType, downloadReport, disabled = false }) => {
     return (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl glass-panel">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17]">
             {/* View Type Switcher (Segmented Control) */}
             <div className="flex items-center gap-2">
                 <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mr-1 hidden sm:inline">

@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import BudgetInput from "../components/home/BudgetInput";
 import ExpenseForm from "../components/home/ExpenseForm";
@@ -154,15 +154,15 @@ const Home = ({ currentUser }) => {
             labels: Object.keys(data).length > 0 ? Object.keys(data) : ["No Data"],
             datasets: [
                 {
-                    label: "Expenses (₹)",
+                    label: "Expenses (â‚¹)",
                     data: Object.values(data).length > 0 ? Object.values(data) : [0],
                 },
                 {
-                    label: "Budget (₹)",
+                    label: "Budget (â‚¹)",
                     data: Object.keys(data).map(() => currentBudget),
                 },
                 {
-                    label: "Remaining (₹)",
+                    label: "Remaining (â‚¹)",
                     data: Object.keys(data).map(() => (remainingBudget > 0 ? remainingBudget : 0)),
                 },
             ],
@@ -218,7 +218,7 @@ const Home = ({ currentUser }) => {
             return;
         }
         const currentDate = new Date().toLocaleDateString();
-        const header = ["Date,Description,Category,Amount (₹),Budget Set (₹),Total Spent (₹),Remaining Budget (₹)"];
+        const header = ["Date,Description,Category,Amount (â‚¹),Budget Set (â‚¹),Total Spent (â‚¹),Remaining Budget (â‚¹)"];
         const categorySummary = getCategorySummary();
         const summaryRows = Object.entries(categorySummary).map(([category, amount]) =>
             `,,${category},${amount},,,`
@@ -254,28 +254,19 @@ const Home = ({ currentUser }) => {
     };
 
     return (
-        <div className="flex-1 flex flex-col min-h-screen bg-slate-100/90 dark:bg-[#070b14] text-slate-900 dark:text-slate-100 transition-colors duration-300">
-            {/* Ambient Background Aura Glows */}
-            <div className="fixed top-0 left-1/4 w-96 h-96 bg-indigo-500/5 dark:bg-indigo-600/10 rounded-full blur-[128px] pointer-events-none" />
-            <div className="fixed top-1/3 right-1/4 w-96 h-96 bg-violet-500/5 dark:bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
-            <div className="fixed bottom-10 left-1/3 w-96 h-96 bg-cyan-500/5 dark:bg-cyan-600/10 rounded-full blur-[128px] pointer-events-none" />
-
-            <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 relative z-10 max-w-7xl">
+        <div className="flex-1 flex flex-col min-h-screen bg-[#f4f3ee] text-[#202a24] transition-colors duration-300 dark:bg-[#101512] dark:text-slate-100">
+            <main className="container mx-auto w-full px-4 py-8 flex-1 max-w-7xl sm:px-6 lg:px-8 lg:py-10">
                 {/* Dashboard Hero Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                     <div>
                         <div className="flex items-center gap-2 mb-1">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20">
-                                <FiTrendingUp size={12} /> Expense Overview
-                            </span>
+                            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6f7d73] dark:text-[#a1aaa4]">Expense overview</span>
                         </div>
-                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-950 dark:text-white font-['Outfit']">
-                            Dashboard - <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 dark:from-indigo-300 dark:via-white dark:to-violet-300">
-                                {currentUser ? currentUser.username : "Guest"}
-                            </span>
+                        <h1 className="mt-2 font-serif text-3xl tracking-tight text-[#1e2823] dark:text-[#f3f4ef] sm:text-4xl">
+                            Your money, at a glance<span className="text-[#879d4e]">.</span>
                         </h1>
-                        <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">
-                            Track daily spending, monitor category totals, and stay within your budget limit.
+                        <p className="mt-2 text-sm text-[#737b75] dark:text-[#a1aaa4]">
+                            Welcome back, {currentUser?.username || "Guest"}. Hereâ€™s where things stand.
                         </p>
                     </div>
 
@@ -293,109 +284,25 @@ const Home = ({ currentUser }) => {
                     )}
                 </div>
 
-                {/* KPI Metrics Hero Cards (4-Column Bento Row) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                    {/* Monthly Budget Card */}
-                    <div className="p-5 rounded-2xl glass-panel relative overflow-hidden group hover:border-indigo-500/40 transition-all">
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                Allocated Budget
-                            </span>
-                            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                                <FaWallet size={14} />
-                            </div>
-                        </div>
-                        <div className="text-2xl font-black text-slate-950 dark:text-white font-mono tracking-tight">
-                            ₹{currentBudget.toLocaleString()}
-                        </div>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2 font-medium flex items-center gap-1">
-                            {currentBudget > 0 ? "Target limit for this month" : "No budget set yet"}
-                        </p>
+                <div className="mb-8 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[#deded7] bg-[#deded7] sm:grid-cols-3 dark:border-white/10 dark:bg-white/10">
+                    <div className="bg-white p-5 dark:bg-[#151a17]">
+                        <p className="text-xs text-[#737b75] dark:text-[#a1aaa4]">Monthly budget</p>
+                        <p className="mt-2 text-2xl font-semibold tracking-tight text-[#1e2823] dark:text-white">₹{currentBudget.toLocaleString()}</p>
+                        <p className="mt-1 text-xs text-[#87918a]">{currentBudget > 0 ? "Your spending limit" : "Set a limit to track your pace"}</p>
                     </div>
-
-                    {/* Total Expenses Card */}
-                    <div className="p-5 rounded-2xl glass-panel relative overflow-hidden group hover:border-violet-500/40 transition-all">
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                Total Outflow
-                            </span>
-                            <div className="w-8 h-8 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                                <FaArrowTrendUp size={14} />
-                            </div>
-                        </div>
-                        <div className="text-2xl font-black text-slate-950 dark:text-white font-mono tracking-tight">
-                            ₹{totalSpent.toLocaleString()}
-                        </div>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2 font-medium">
-                            Across {expenses.length} recorded {expenses.length === 1 ? "transaction" : "transactions"}
-                        </p>
+                    <div className="bg-white p-5 dark:bg-[#151a17]">
+                        <p className="text-xs text-[#737b75] dark:text-[#a1aaa4]">Spent so far</p>
+                        <p className="mt-2 text-2xl font-semibold tracking-tight text-[#1e2823] dark:text-white">₹{totalSpent.toLocaleString()}</p>
+                        <p className="mt-1 text-xs text-[#87918a]">{expenses.length} {expenses.length === 1 ? "expense recorded" : "expenses recorded"}</p>
                     </div>
-
-                    {/* Remaining Balance Card */}
-                    <div className="p-5 rounded-2xl glass-panel relative overflow-hidden group hover:border-emerald-500/40 transition-all">
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                Remaining Balance
-                            </span>
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                                isOverBudget ? "bg-rose-500/10 text-rose-600 dark:text-rose-400" : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                            }`}>
-                                <FaArrowTrendDown size={14} />
-                            </div>
-                        </div>
-                        <div className={`text-2xl font-black font-mono tracking-tight ${
-                            isOverBudget ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"
-                        }`}>
-                            ₹{(remainingBudget > 0 ? remainingBudget : 0).toLocaleString()}
-                        </div>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2 font-medium">
-                            {isOverBudget ? (
-                                <span className="text-rose-600 dark:text-rose-400 font-bold">Exceeded by ₹{(totalSpent - currentBudget).toLocaleString()}</span>
-                            ) : currentBudget > 0 ? (
-                                <span className="text-emerald-600 dark:text-emerald-400 font-bold">{100 - spentPercent}% still available</span>
-                            ) : (
-                                "Set budget to track savings"
-                            )}
-                        </p>
-                    </div>
-
-                    {/* Financial Health Card */}
-                    <div className="p-5 rounded-2xl glass-panel relative overflow-hidden group hover:border-cyan-500/40 transition-all">
-                        <div className="flex items-center justify-between mb-3">
-                            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                Spend Health
-                            </span>
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                                isOverBudget ? "bg-rose-500/10 text-rose-600 dark:text-rose-400" : "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400"
-                            }`}>
-                                {isOverBudget ? <FaCircleExclamation size={14} /> : <FaShieldHeart size={14} />}
-                            </div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <span className={`text-lg font-extrabold ${
-                                isOverBudget 
-                                    ? "text-rose-600 dark:text-rose-400" 
-                                    : spentPercent > 75 
-                                    ? "text-amber-600 dark:text-amber-400" 
-                                    : "text-emerald-600 dark:text-emerald-400"
-                            }`}>
-                                {currentBudget === 0 
-                                    ? "Unconfigured" 
-                                    : isOverBudget 
-                                    ? "Limit Exceeded" 
-                                    : spentPercent > 75 
-                                    ? "Caution" 
-                                    : "Healthy Pace"}
-                            </span>
-                        </div>
-                        <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-2 font-medium">
-                            {currentBudget > 0 ? `${spentPercent}% of monthly limit consumed` : "Define monthly budget"}
-                        </p>
+                    <div className="bg-white p-5 dark:bg-[#151a17]">
+                        <p className="text-xs text-[#737b75] dark:text-[#a1aaa4]">Still available</p>
+                        <p className={`mt-2 text-2xl font-semibold tracking-tight ${isOverBudget ? "text-[#a44848] dark:text-rose-300" : "text-[#315c45] dark:text-[#c9dc8b]"}`}>₹{(remainingBudget > 0 ? remainingBudget : 0).toLocaleString()}</p>
+                        <p className="mt-1 text-xs text-[#87918a]">{isOverBudget ? `Over budget by ₹${(totalSpent - currentBudget).toLocaleString()}` : currentBudget > 0 ? `${Math.max(0, 100 - spentPercent)}% of your budget remains` : "Add a budget to see what remains"}</p>
                     </div>
                 </div>
-
                 {/* Primary Bento Layout */}
-                <div className="space-y-8">
+                <div className="space-y-6">
                     {/* Row 1: Add Expense Form & Budget Controls */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                         {/* Transaction Composer Form */}
@@ -449,3 +356,4 @@ const Home = ({ currentUser }) => {
 };
 
 export default Home;
+

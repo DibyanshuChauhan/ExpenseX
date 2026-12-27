@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
@@ -116,7 +116,7 @@ const ExpenseForm = ({ addExpense, disabled = false }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
             onSubmit={handleSubmit}
-            className="p-6 rounded-2xl glass-panel relative overflow-hidden"
+            className="p-6 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17] relative overflow-hidden"
         >
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
@@ -138,11 +138,11 @@ const ExpenseForm = ({ addExpense, disabled = false }) => {
                 {/* Amount Input */}
                 <div>
                     <label className="block text-[11px] font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider mb-1.5">
-                        Amount (₹)
+                        Amount (â‚¹)
                     </label>
                     <div className="relative">
                         <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 dark:text-slate-400 font-bold">
-                            ₹
+                            â‚¹
                         </div>
                         <input
                             type="number"

@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React from "react";
 import { FaWallet, FaArrowTrendUp, FaCircleExclamation } from "react-icons/fa6";
 
@@ -26,7 +26,7 @@ const BudgetInput = ({
     }
 
     return (
-        <div className="p-6 rounded-2xl glass-panel relative overflow-hidden transition-all duration-300">
+        <div className="p-6 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17] relative overflow-hidden transition-all duration-300">
             {/* Subtle background glow */}
             <div className="absolute -top-12 -right-12 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
 
@@ -57,7 +57,7 @@ const BudgetInput = ({
                         {isOverBudget ? (
                             <>
                                 <FaCircleExclamation size={12} />
-                                Over Limit by ₹{(totalSpent - currentBudget).toLocaleString()}
+                                Over Limit by â‚¹{(totalSpent - currentBudget).toLocaleString()}
                             </>
                         ) : (
                             <>
@@ -72,7 +72,7 @@ const BudgetInput = ({
             {/* Budget Input Field */}
             <div className="relative mb-5">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 dark:text-slate-400 font-bold text-lg">
-                    ₹
+                    â‚¹
                 </div>
                 <input
                     type="number"
@@ -102,7 +102,7 @@ const BudgetInput = ({
                                 Set Budget
                             </span>
                             <span className="text-sm font-extrabold text-slate-950 dark:text-white font-mono">
-                                ₹{currentBudget.toLocaleString()}
+                                â‚¹{currentBudget.toLocaleString()}
                             </span>
                         </div>
 
@@ -111,7 +111,7 @@ const BudgetInput = ({
                                 Total Spent
                             </span>
                             <span className="text-sm font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">
-                                ₹{totalSpent.toLocaleString()}
+                                â‚¹{totalSpent.toLocaleString()}
                             </span>
                         </div>
 
@@ -122,7 +122,7 @@ const BudgetInput = ({
                             <span className={`text-sm font-extrabold font-mono ${
                                 remainingBudget < 0 ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"
                             }`}>
-                                ₹{(remainingBudget > 0 ? remainingBudget : 0).toLocaleString()}
+                                â‚¹{(remainingBudget > 0 ? remainingBudget : 0).toLocaleString()}
                             </span>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-import React from "react";
+﻿import React from "react";
 import { Bar } from "react-chartjs-2";
 import {
     Chart as ChartJS,
@@ -95,7 +95,7 @@ const ChartSection = ({ viewType, getChartData }) => {
                 usePointStyle: true,
                 callbacks: {
                     label: function (context) {
-                        return ` ${context.dataset.label}: ₹${context.parsed.y.toLocaleString()}`;
+                        return ` ${context.dataset.label}: â‚¹${context.parsed.y.toLocaleString()}`;
                     },
                 },
             },
@@ -117,7 +117,7 @@ const ChartSection = ({ viewType, getChartData }) => {
                 ticks: {
                     color: isDark ? "#94a3b8" : "#64748b",
                     font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
-                    callback: (value) => `₹${value.toLocaleString()}`,
+                    callback: (value) => `â‚¹${value.toLocaleString()}`,
                 },
                 grid: {
                     color: isDark ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)",
@@ -132,7 +132,7 @@ const ChartSection = ({ viewType, getChartData }) => {
     };
 
     return (
-        <div className="p-6 rounded-2xl glass-panel relative overflow-hidden">
+        <div className="p-6 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17] relative overflow-hidden">
             <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">

@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import ExpenseCard from "../shared/ExpenseCard";
 import { FaMagnifyingGlass, FaListCheck, FaReceipt } from "react-icons/fa6";
@@ -24,7 +24,7 @@ const ExpenseList = ({ expenses }) => {
     const totalFilteredSum = filteredExpenses.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
 
     return (
-        <div className="p-6 rounded-2xl glass-panel">
+        <div className="p-6 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17]">
             {/* Header with Title and Search */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
@@ -60,7 +60,7 @@ const ExpenseList = ({ expenses }) => {
                         <span className="text-slate-600 dark:text-slate-400 font-medium">Showing:</span>
                         <span className="font-bold text-slate-950 dark:text-white">{filteredExpenses.length}</span>
                         <span className="text-slate-300 dark:text-slate-600">|</span>
-                        <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">₹{totalFilteredSum.toLocaleString()}</span>
+                        <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">â‚¹{totalFilteredSum.toLocaleString()}</span>
                     </div>
                 </div>
             </div>

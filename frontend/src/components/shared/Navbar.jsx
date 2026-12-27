@@ -31,21 +31,18 @@ const Navbar = ({ onLogout, currentUser, onAdminAction, users }) => {
     const username = currentUser?.username || "Guest";
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-950/80 backdrop-blur-xl transition-all">
+        <header className="sticky top-0 z-40 w-full border-b border-[#deded7] bg-[#f8f7f2] transition-colors dark:border-white/10 dark:bg-[#151a17]">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex h-16 items-center justify-between">
                     {/* Brand / Logo */}
                     <div className="flex items-center space-x-3">
-                        <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-500 p-0.5 shadow-lg shadow-indigo-500/25">
-                            <img src={logo} alt="ExpenseX Logo" className="h-6 w-6 object-contain drop-shadow" />
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#d9e77a]">
+                            <img src={logo} alt="ExpenseX Logo" className="h-6 w-6 object-contain" />
                         </div>
                         <div className="flex flex-col">
                             <div className="flex items-center gap-2">
-                                <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white font-['Outfit']">
-                                    Expense<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-violet-500">X</span>
-                                </span>
-                                <span className="hidden sm:inline-block text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                                    Fintech
+                                <span className="text-lg font-semibold tracking-tight text-[#1e2823] dark:text-white">
+                                    ExpenseX
                                 </span>
                             </div>
                         </div>

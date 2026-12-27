@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React from "react";
 import { 
     FaUtensils, 
@@ -40,7 +40,7 @@ const SummarySection = ({ getCategorySummary }) => {
     const totalCategorySpend = entries.reduce((acc, [_, amt]) => acc + (parseFloat(amt) || 0), 0);
 
     return (
-        <div className="p-6 rounded-2xl glass-panel">
+        <div className="p-6 rounded-2xl border border-[#deded7] bg-white shadow-sm dark:border-white/10 dark:bg-[#151a17]">
             <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
@@ -94,7 +94,7 @@ const SummarySection = ({ getCategorySummary }) => {
 
                                 <div className="flex items-baseline justify-between mb-2">
                                     <span className="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white font-mono">
-                                        ₹{numericAmount.toLocaleString()}
+                                        â‚¹{numericAmount.toLocaleString()}
                                     </span>
                                 </div>
 
