@@ -28,7 +28,7 @@ const ExpenseList = ({ expenses }) => {
             {/* Header with Title and Search */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
                         <FaListCheck size={16} />
                     </div>
                     <div>
@@ -52,7 +52,7 @@ const ExpenseList = ({ expenses }) => {
                             placeholder="Filter transactions..."
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full sm:w-56 pl-8 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-600 transition-all outline-none shadow-sm"
+                            className="w-full sm:w-56 pl-8 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-950 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-600 transition-all outline-none shadow-sm"
                         />
                     </div>
 
@@ -60,7 +60,7 @@ const ExpenseList = ({ expenses }) => {
                         <span className="text-slate-600 dark:text-slate-400 font-medium">Showing:</span>
                         <span className="font-bold text-slate-950 dark:text-white">{filteredExpenses.length}</span>
                         <span className="text-slate-300 dark:text-slate-600">|</span>
-                        <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">â‚¹{totalFilteredSum.toLocaleString()}</span>
+                        <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">₹{totalFilteredSum.toLocaleString()}</span>
                     </div>
                 </div>
             </div>
@@ -74,7 +74,7 @@ const ExpenseList = ({ expenses }) => {
                             onClick={() => setSelectedCategory(cat)}
                             className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all border ${
                                 selectedCategory === cat
-                                    ? "bg-indigo-600 border-indigo-500 text-white shadow-sm shadow-indigo-600/30"
+                                    ? "bg-emerald-600 border-emerald-500 text-white shadow-sm shadow-emerald-600/30"
                                     : "bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
                             }`}
                         >
@@ -111,3 +111,4 @@ const ExpenseList = ({ expenses }) => {
 };
 
 export default ExpenseList;
+

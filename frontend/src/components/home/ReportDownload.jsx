@@ -17,7 +17,7 @@ const ReportDownload = ({ viewType, setViewType, downloadReport, disabled = fals
                         onClick={() => setViewType("monthly")}
                         className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                             viewType === "monthly"
-                                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
+                                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
                                 : "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                         }`}
                     >
@@ -29,7 +29,7 @@ const ReportDownload = ({ viewType, setViewType, downloadReport, disabled = fals
                         onClick={() => setViewType("weekly")}
                         className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                             viewType === "weekly"
-                                ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
+                                ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
                                 : "text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                         }`}
                     >
@@ -55,3 +55,4 @@ const ReportDownload = ({ viewType, setViewType, downloadReport, disabled = fals
 };
 
 export default ReportDownload;
+

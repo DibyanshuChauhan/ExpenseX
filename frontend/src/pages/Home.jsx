@@ -154,15 +154,15 @@ const Home = ({ currentUser }) => {
             labels: Object.keys(data).length > 0 ? Object.keys(data) : ["No Data"],
             datasets: [
                 {
-                    label: "Expenses (â‚¹)",
+                    label: "Expenses (₹)",
                     data: Object.values(data).length > 0 ? Object.values(data) : [0],
                 },
                 {
-                    label: "Budget (â‚¹)",
+                    label: "Budget (₹)",
                     data: Object.keys(data).map(() => currentBudget),
                 },
                 {
-                    label: "Remaining (â‚¹)",
+                    label: "Remaining (₹)",
                     data: Object.keys(data).map(() => (remainingBudget > 0 ? remainingBudget : 0)),
                 },
             ],
@@ -218,7 +218,7 @@ const Home = ({ currentUser }) => {
             return;
         }
         const currentDate = new Date().toLocaleDateString();
-        const header = ["Date,Description,Category,Amount (â‚¹),Budget Set (â‚¹),Total Spent (â‚¹),Remaining Budget (â‚¹)"];
+        const header = ["Date,Description,Category,Amount (₹),Budget Set (₹),Total Spent (₹),Remaining Budget (₹)"];
         const categorySummary = getCategorySummary();
         const summaryRows = Object.entries(categorySummary).map(([category, amount]) =>
             `,,${category},${amount},,,`
@@ -266,7 +266,7 @@ const Home = ({ currentUser }) => {
                             Your money, at a glance<span className="text-[#879d4e]">.</span>
                         </h1>
                         <p className="mt-2 text-sm text-[#737b75] dark:text-[#a1aaa4]">
-                            Welcome back, {currentUser?.username || "Guest"}. Hereâ€™s where things stand.
+                            Welcome back, {currentUser?.username || "Guest"}. Here is where things stand.
                         </p>
                     </div>
 
@@ -301,7 +301,7 @@ const Home = ({ currentUser }) => {
                         <p className="mt-1 text-xs text-[#87918a]">{isOverBudget ? `Over budget by ₹${(totalSpent - currentBudget).toLocaleString()}` : currentBudget > 0 ? `${Math.max(0, 100 - spentPercent)}% of your budget remains` : "Add a budget to see what remains"}</p>
                     </div>
                 </div>
-                {/* Primary Bento Layout */}
+                {/* Dashboard tools */}
                 <div className="space-y-6">
                     {/* Row 1: Add Expense Form & Budget Controls */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -356,4 +356,5 @@ const Home = ({ currentUser }) => {
 };
 
 export default Home;
+
 

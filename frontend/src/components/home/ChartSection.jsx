@@ -95,7 +95,7 @@ const ChartSection = ({ viewType, getChartData }) => {
                 usePointStyle: true,
                 callbacks: {
                     label: function (context) {
-                        return ` ${context.dataset.label}: â‚¹${context.parsed.y.toLocaleString()}`;
+                        return ` ${context.dataset.label}: ₹${context.parsed.y.toLocaleString()}`;
                     },
                 },
             },
@@ -117,7 +117,7 @@ const ChartSection = ({ viewType, getChartData }) => {
                 ticks: {
                     color: isDark ? "#94a3b8" : "#64748b",
                     font: { family: "'Plus Jakarta Sans', sans-serif", size: 11 },
-                    callback: (value) => `â‚¹${value.toLocaleString()}`,
+                    callback: (value) => `₹${value.toLocaleString()}`,
                 },
                 grid: {
                     color: isDark ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)",
