@@ -1,4 +1,4 @@
-/* eslint-disable no-unused-vars */
+﻿/* eslint-disable no-unused-vars */
 import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiEye, FiEyeOff, FiTrash2, FiSearch, FiShield, FiUserPlus, FiUsers, FiDollarSign, FiMessageSquare } from "react-icons/fi";
@@ -159,13 +159,13 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.3 }}
-            className="border-t border-indigo-500/20 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-2xl px-4 py-8 sm:px-6 lg:px-8 shadow-2xl relative z-30 transition-colors duration-300"
+            className="border-t border-[#d9dfc3] bg-[#f4f3ee]/95 dark:border-white/10 dark:bg-[#101512]/95 backdrop-blur-2xl px-4 py-8 sm:px-6 lg:px-8 shadow-2xl relative z-30 transition-colors duration-300"
         >
             <div className="container mx-auto max-w-7xl">
                 {/* Admin Header with Tabs */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-white/10">
                     <div className="flex items-center gap-3">
-                        <div className="w-11 h-11 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
+                        <div className="w-11 h-11 rounded-2xl bg-[#879d4e]/10 border border-[#879d4e]/25 flex items-center justify-center text-[#526a37] dark:text-[#c9dc8b] shadow-inner">
                             <FiShield size={22} />
                         </div>
                         <div>
@@ -184,11 +184,11 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                     </div>
 
                     {/* Navigation Segment Tabs */}
-                    <div className="inline-flex p-1 bg-slate-200/80 dark:bg-slate-900 rounded-xl border border-slate-300 dark:border-white/10 shadow-inner self-start md:self-auto overflow-x-auto">
+                    <div className="inline-flex p-1 bg-[#e8e9df] dark:bg-[#151a17] rounded-xl border border-[#d9dfc3] dark:border-white/10 shadow-inner self-start md:self-auto overflow-x-auto">
                         <button
                             onClick={() => setActiveTab("users")}
                             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                                activeTab === "users" ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                activeTab === "users" ? "bg-[#315c45] text-white shadow-md shadow-[#315c45]/25" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                             }`}
                         >
                             <FiUsers size={14} />
@@ -197,7 +197,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                         <button
                             onClick={() => setActiveTab("expenses")}
                             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                                activeTab === "expenses" ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                activeTab === "expenses" ? "bg-[#315c45] text-white shadow-md shadow-[#315c45]/25" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                             }`}
                         >
                             <FiDollarSign size={14} />
@@ -206,7 +206,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                         <button
                             onClick={() => setActiveTab("feedback")}
                             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                                activeTab === "feedback" ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                activeTab === "feedback" ? "bg-[#315c45] text-white shadow-md shadow-[#315c45]/25" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                             }`}
                         >
                             <FiMessageSquare size={14} />
@@ -216,7 +216,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                             <button
                                 onClick={() => setActiveTab("create")}
                                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                                    activeTab === "create" ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                                    activeTab === "create" ? "bg-[#315c45] text-white shadow-md shadow-[#315c45]/25" : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                                 }`}
                             >
                                 <FiUserPlus size={14} />
@@ -244,7 +244,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                     >
                                         <div className="flex items-start justify-between">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500/20 to-violet-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
+                                                <div className="w-10 h-10 rounded-xl bg-[#879d4e]/10 border border-[#879d4e]/25 flex items-center justify-center text-[#526a37] dark:text-[#c9dc8b] font-bold">
                                                     {u.username.charAt(0).toUpperCase()}
                                                 </div>
                                                 <div>
@@ -292,7 +292,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                             <div key={user} className="p-6 rounded-2xl glass-panel">
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200/80 dark:border-white/5">
                                     <div className="flex items-center gap-2.5">
-                                        <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xs">
+                                        <div className="w-8 h-8 rounded-lg bg-[#879d4e]/10 border border-[#879d4e]/25 flex items-center justify-center text-[#526a37] dark:text-[#c9dc8b] font-bold text-xs">
                                             {user.charAt(0).toUpperCase()}
                                         </div>
                                         <h5 className="text-base font-bold text-slate-900 dark:text-white">
@@ -330,7 +330,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                                         <td className="py-3 px-4 text-slate-900 dark:text-white font-medium">
                                                             {exp.description || "-"}
                                                         </td>
-                                                        <td className="py-3 px-4 text-right font-mono font-bold text-indigo-600 dark:text-indigo-300">
+                                                        <td className="py-3 px-4 text-right font-mono font-bold text-[#526a37] dark:text-[#c9dc8b]">
                                                             ₹{parseFloat(exp.amount || 0).toLocaleString()}
                                                         </td>
                                                     </tr>
@@ -360,11 +360,11 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                     onChange={(e) => setFilter(e.target.value)}
                                     onKeyDown={handleKeyPress}
                                     placeholder="Filter by user or message..."
-                                    className="w-full pl-9 pr-10 py-2.5 bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                    className="w-full pl-9 pr-10 py-2.5 bg-white dark:bg-[#151a17] border border-[#d9dfc3] dark:border-white/10 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-[#879d4e]/40 focus:border-[#879d4e] outline-none transition-all"
                                 />
                                 <button
                                     onClick={handleFilter}
-                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
+                                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#526a37] dark:text-[#c9dc8b] hover:text-[#315c45] dark:hover:text-white"
                                 >
                                     Filter
                                 </button>
@@ -386,7 +386,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                 {feedbacks.map((fb, idx) => (
                                     <div
                                         key={fb._id || fb.id || idx}
-                                        className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-white/5 hover:border-indigo-500/30 transition-all flex items-start justify-between gap-4"
+                                        className="p-4 rounded-xl bg-white dark:bg-[#151a17] border border-[#e2e4da] dark:border-white/5 hover:border-[#879d4e]/40 transition-all flex items-start justify-between gap-4"
                                     >
                                         <div className="space-y-1">
                                             <div className="flex items-center gap-2">
@@ -447,7 +447,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                     placeholder="Enter username"
                                     value={adminAction.username}
                                     onChange={(e) => setAdminAction({ ...adminAction, username: e.target.value })}
-                                    className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 rounded-xl text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                    className="w-full px-4 py-3 bg-white dark:bg-[#151a17] border border-[#d9dfc3] dark:border-white/10 rounded-xl text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-[#879d4e]/40 focus:border-[#879d4e] outline-none transition-all"
                                     required
                                 />
                             </div>
@@ -459,10 +459,10 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                 <div className="relative">
                                     <input
                                         type={showPassword ? "text" : "password"}
-                                        placeholder="••••••••"
+                                        placeholder="********"
                                         value={adminAction.password}
                                         onChange={(e) => setAdminAction({ ...adminAction, password: e.target.value })}
-                                        className="w-full pl-4 pr-11 py-3 bg-slate-50 dark:bg-slate-900/80 border border-slate-300 dark:border-white/10 rounded-xl text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                        className="w-full pl-4 pr-11 py-3 bg-white dark:bg-[#151a17] border border-[#d9dfc3] dark:border-white/10 rounded-xl text-slate-900 dark:text-white text-xs placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-[#879d4e]/40 focus:border-[#879d4e] outline-none transition-all"
                                         required
                                     />
                                     <button
@@ -481,7 +481,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
                                     id="isAdminCheck"
                                     checked={adminAction.isAdmin}
                                     onChange={(e) => setAdminAction({ ...adminAction, isAdmin: e.target.checked })}
-                                    className="w-4 h-4 rounded bg-slate-100 dark:bg-slate-900 border-slate-300 dark:border-white/20 text-indigo-600 focus:ring-indigo-500/50"
+                                    className="w-4 h-4 rounded bg-slate-100 dark:bg-[#151a17] border-slate-300 dark:border-white/20 text-[#526a37] focus:ring-[#879d4e]/50"
                                 />
                                 <label htmlFor="isAdminCheck" className="text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
                                     Grant Administrator Privileges (Can view global audit data)
@@ -490,7 +490,7 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
 
                             <button
                                 type="submit"
-                                className="w-full mt-4 py-3.5 px-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-xs rounded-xl shadow-lg shadow-indigo-600/30 transition-all"
+                                className="w-full mt-4 py-3.5 px-4 bg-[#315c45] hover:bg-[#264936] text-white font-semibold text-xs rounded-xl shadow-lg shadow-[#315c45]/25 transition-all"
                             >
                                 Create Account
                             </button>
@@ -503,3 +503,5 @@ const AdminPanel = ({ show, onAdminAction, users, adminAction, setAdminAction, h
 };
 
 export default AdminPanel;
+
+
